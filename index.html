@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Someone Special ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#c77dff);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.card {
+  width: 90%;
+  max-width: 380px;
+  padding: 35px 22px;
+  text-align: center;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 25px;
+  box-shadow: 0 10px 40px #0002;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+h1 {
+  margin: 15px 0;
+  font-size: 27px;
+}
+
+p {
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+button {
+  border: none;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: white;
+  color: #ff4081;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+#message {
+  display: none;
+  margin-top: 20px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.floating {
+  position: absolute;
+  bottom: -30px;
+  animation: float 7s linear infinite;
+  opacity: .7;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="heart">❤️</div>
+
+  <h1>Hey,princess  ! 🌸</h1>
+
+  <p>
+    তোমাকে একটা কথা বলার ছিল...
+    জানি না কীভাবে বলব,
+    তবে তুমি আমার কাছে একটু
+    বেশিই স্পেশাল! 🥹❤️
+  </p>
+
+  <button onclick="showLove()">
+    এখানে ক্লিক করো 💌
+  </button>
+
+  <div id="message">
+    <h2>একটা কথা বলি? 💗</h2>
+
+    <p>
+      তোমার হাসিটা অনেক সুন্দর।
+      তোমার সাথে কথা বললে
+      মনটা ভালো হয়ে যায়।
+      <br><br>
+      তুমি মানুষটা সত্যি আমার কাছে অনেক 
+      স্পেশাল এক জন। ভালোবাসা কী জানি না, তবে যদি কাউকে বার বার মিছ করা টা 
+      ভালোবাসা হয়। তবে জেনে রেখো আমি তোমাকে প্রতি সেকেন্ডে মিস করি 🌷
+      <br><br>
+      <b>তুমি কি আমাকে একটা সুযোগ দেবে?
+      আমি আমার জীবনের শেষ অব্দি তোমাকে আগলে রাখবো promise </b>
+    </p>
+
+    <button onclick="answer('yes')">
+      হ্যাঁ ❤️
+    </button>
+
+    <button onclick="answer('no')">
+      Hmm😊
+    </button>
+
+    <p id="reply"></p>
+  </div>
+
+</div>
+
+<script>
+function showLove() {
+  document.getElementById("message").style.display = "block";
+}
+
+function answer(choice) {
+  let reply = document.getElementById("reply");
+
+  if (choice === "yes") {
+    reply.innerHTML =
+      "তোমার উত্তরটা আমার দিন সুন্দর করে দিল! ❤️🥰";
+  } else {
+    reply.innerHTML =
+      "thank you so much । 🌸";
+  }
+}
+
+// Floating hearts
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = ["❤️","💗","💕","🌸","💖"][
+    Math.floor(Math.random()*5)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  heart.style.animationDuration = (4 + Math.random()*5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
